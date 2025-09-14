@@ -1,1 +1,107 @@
-[]
+[
+    {
+        "id": "1a661c23519b414e",
+        "type": "tab",
+        "label": "STAGE",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1716ce0d8a95952a",
+        "type": "sse-client",
+        "z": "1a661c23519b414e",
+        "name": "Эмулятор",
+        "url": "https://drill.greact.ru/emulator/stream",
+        "event": "message",
+        "headers": "{}",
+        "maxConnectionAttempts": "1",
+        "connectionAttemptInterval": "1000",
+        "x": 80,
+        "y": 60,
+        "wires": [
+            [
+                "8b2183bf1654c095"
+            ]
+        ]
+    },
+    {
+        "id": "8b2183bf1654c095",
+        "type": "function",
+        "z": "1a661c23519b414e",
+        "name": "Формирование пакета",
+        "func": "const source = JSON.parse(msg.payload);\nconst destination = {\n    timestamp: source.timestamp,\n    values: source.values\n}\nmsg.payload = destination;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 60,
+        "wires": [
+            [
+                "3c5cdae959f546a0",
+                "15fad91fe0340b7d"
+            ]
+        ]
+    },
+    {
+        "id": "3c5cdae959f546a0",
+        "type": "http request",
+        "z": "1a661c23519b414e",
+        "name": "Отправка на сервер",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://drill.greact.ru/api/ingest?edge=emulator",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 140,
+        "wires": [
+            [
+                "bb18f8bff33d7bdb"
+            ]
+        ]
+    },
+    {
+        "id": "bb18f8bff33d7bdb",
+        "type": "debug",
+        "z": "1a661c23519b414e",
+        "name": "Результат",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 830,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "15fad91fe0340b7d",
+        "type": "debug",
+        "z": "1a661c23519b414e",
+        "name": "Просмотр",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 570,
+        "y": 60,
+        "wires": []
+    }
+]

@@ -2,7 +2,9 @@
     "name": "greact-node-red-project-drill",
     "description": "greact.node-red-project.drill",
     "version": "0.0.1",
-    "dependencies": {},
+    "dependencies": {
+        "@tq-bit/node-red-contrib-server-sent-events": "1.6.8"
+    },
     "node-red": {
         "settings": {
             "flowFile": "flows.json",
