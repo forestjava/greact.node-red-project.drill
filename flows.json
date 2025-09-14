@@ -8,6 +8,21 @@
         "env": []
     },
     {
+        "id": "3ae312cc6d8a24d9",
+        "type": "eth-ip endpoint",
+        "address": "192.168.1.15",
+        "slot": "0",
+        "cycletime": "1000",
+        "name": "",
+        "vartable": {
+            "": {
+                "": {
+                    "type": ""
+                }
+            }
+        }
+    },
+    {
         "id": "1716ce0d8a95952a",
         "type": "sse-client",
         "z": "1a661c23519b414e",
@@ -103,5 +118,20 @@
         "x": 570,
         "y": 60,
         "wires": []
+    },
+    {
+        "id": "e46202aecf2725e9",
+        "type": "eth-ip in",
+        "z": "1a661c23519b414e",
+        "endpoint": "3ae312cc6d8a24d9",
+        "mode": "all",
+        "variable": "",
+        "program": "",
+        "name": "Контроллер",
+        "x": 90,
+        "y": 220,
+        "wires": [
+            []
+        ]
     }
 ]
